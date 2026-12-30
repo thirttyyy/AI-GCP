@@ -1,6 +1,6 @@
 # AI-GCP · Clinical trial review workbench
 
-[中文首页](README.md) · [Walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[![CI](https://github.com/thirttyyy/AI-GCP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thirttyyy/AI-GCP/actions/workflows/ci.yml)　[中文首页](README.md) · [Walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 A study participant came in on time. **How did their ECG still miss the visit window?** In our synthetic trial, the participant arrived on December 21. The protocol allowed two days on either side. The ECG was performed on December 25, two days after the window closed.
 

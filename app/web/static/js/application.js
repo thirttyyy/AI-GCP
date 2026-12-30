@@ -52,7 +52,7 @@ function fileRow(u, i, opts) {
       '<label class="sr" for="fv' + i + '">版本</label><input type="text" id="fv' + i + '" data-fver="' + i + '" value="' + esc(u.version || '') + '" placeholder="版本" class="fver">' +
       (qual ? '<select data-fperson="' + i + '" aria-label="持证人"><option value="">持证人…</option>' + names.map(n => '<option' + (n === person ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' +
         '<select data-fcert="' + i + '" aria-label="证书类型"><option value="">证书类型…</option>' + CERTS.map(c => '<option' + (c === cert ? ' selected' : '') + '>' + c + '</option>').join('') + '</select>' : '') +
-      (opts.removable && u.kind === '方案' && u.ok ? '<button type="button" class="btn btn-sm" data-fdraft="' + i + '">用它起草申请表</button>' : '') +
+      (opts.draftable && u.kind === '方案' && u.ok ? '<button type="button" class="btn btn-sm" data-fdraft="' + i + '">用它起草申请表</button>' : '') +
       (opts.removable ? '<button type="button" class="btn-link" data-frm="' + i + '">移除</button>' : '') +
     '</div></li>';
 }
@@ -104,7 +104,7 @@ function renderTeam() {
 function renderFiles() {
   const box = document.getElementById('flist');
   if (!box) return;
-  box.innerHTML = S.apply.files.map((u, i) => fileRow(u, i, {removable: true})).join('');
+  box.innerHTML = S.apply.files.map((u, i) => fileRow(u, i, {removable: true, draftable: true})).join('');
   const kinds = S.apply.files.filter(u => !u.error && !u.pending).map(u => u.kind);
   const lack = REQUIRED_KINDS.filter(k => !kinds.includes(k));
   document.getElementById('req').innerHTML = S.apply.files.length ? '<p class="req">' + (lack.length ? IC.warn + ' 还缺：' + esc(lack.join('、')) + '（缺方案或知情同意书会被判为阻断项）'
@@ -118,18 +118,31 @@ function fillApplication(a) {
   });
 }
 async function loadCase(key, btn) {
+  const form = S.apply;
+  const submit = $view.querySelector('[data-act="apply"]');
+  if (form.loading || submit.disabled) return;
+  form.loading = submit.disabled = true;
   btn.disabled = true; btn.textContent = '载入中…';
   try {
     const r = await api('/api/cases/' + encodeURIComponent(key) + '/load', {method: 'POST'});
+    if (form !== S.apply || !btn.isConnected) return;
     S.apply.case = r.case.key; S.apply.caseApp = r.application;
     S.apply.team = {[S.me.user.id]: S.me.user.role}; S.apply.inv = [];
     r.team.forEach(m => { S.apply.team[m.user] = m.role; });
-    S.apply.files = S.apply.files.filter(u => !(u.source || '').startsWith('示例案例')).concat(r.uploads);
+    // Keep the list object used by any concurrent manual uploads.
+    const manual = form.files.filter(u => !(u.source || '').startsWith('示例案例'));
+    form.files.splice(0, form.files.length, ...manual, ...r.uploads);
     fillApplication(r.application); renderTeam(); renderFiles();
     btn.textContent = '已载入';
-  } catch (err) { btn.disabled = false; btn.textContent = '重新载入'; toast('载入失败：' + err.message); }
+  } catch (err) {
+    if (form !== S.apply || !btn.isConnected) return;
+    btn.disabled = false; btn.textContent = '重新载入'; toast('载入失败：' + err.message);
+  } finally {
+    form.loading = submit.disabled = false;
+  }
 }
 async function submitApply(btn) {
+  if (S.apply.loading) return;
   const body = {};
   APPLY_FIELDS.forEach(([k, , kind]) => {
     const el = document.getElementById('f-' + k);
@@ -137,7 +150,8 @@ async function submitApply(btn) {
   });
   if (!body.title) { toast('请填写研究名称'); return; }
   if (S.apply.files.some(u => u.pending)) { toast('还有文件在上传，请稍候'); return; }
-  const ready = S.apply.files.filter(u => !u.error);
+  if (S.apply.files.some(u => u.error)) { toast('请先移除上传失败的文件，按需重新上传'); return; }
+  const ready = S.apply.files;
   if (!ready.length && !confirm('没有上传任何材料，规则会判为阻断项。仍然提交吗？')) return;
   body.files = ready.map(u => ({upload_id: u.id, kind: u.kind, version: u.version || '', status: u.status || null, meta: u.meta || {}}));
   body.team = Object.entries(S.apply.team).map(([user, role]) => ({user, role}));
@@ -196,7 +210,8 @@ function applyDraft(res) {
 }
 
 function addUploads(fileList, list, rerender) {
-  uploadFiles(fileList, (tmp, up) => {
+  // The file input and drag data can be cleared before the second upload starts.
+  uploadFiles(Array.from(fileList), (tmp, up) => {
     const i = list.indexOf(tmp);
     if (up == null) list.push(tmp); else if (i >= 0) list[i] = up; else list.push(up);
     rerender();

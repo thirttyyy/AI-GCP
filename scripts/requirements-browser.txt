@@ -1,0 +1,2 @@
+# Optional smoke test dependency. The application does not need a browser driver.
+playwright==1.66.1

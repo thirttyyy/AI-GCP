@@ -45,6 +45,22 @@ git diff --cached
 
 扫描器会检查常见令牌、内网地址、用户目录、文档标识和相对链接。请另行检查截图、文件属性、日志及文本上下文。测试和公开示例都只使用自行构造的虚构数据。
 
+## 可选的浏览器验收
+
+[浏览器脚本](scripts/smoke_browser.py) 使用无头 Chromium 和虚构文件，先延迟最后一份文件的响应，再模拟第二份文件提交失败。它会检查重试时能否跳过第一份文件，接着由不同角色完成研究启动，并核对 SAE 报告的三个版本。
+
+**脚本会创建研究并执行模拟签名**。仅在独立、全新、未配置模型的演示库运行。以下 Bash 和 PowerShell 命令使用默认端口 8088，执行前先确认端口空闲、没有自定义环境变量或本地配置。
+
+```sh
+docker compose -p ai-gcp-browser up -d --build --wait
+python -m pip install -r scripts/requirements-browser.txt
+python -m playwright install --only-shell chromium
+python scripts/smoke_browser.py --exercise
+docker compose -p ai-gcp-browser down
+```
+
+停止服务后测试卷仍会保留。再次运行时请选用新的 Compose 项目名。若改用独立的 Python 服务，将脚本命令改为 `python scripts/smoke_browser.py --exercise --port 8000`。这些依赖仅用于测试，不会装入应用镜像。
+
 ## 提交 Pull Request
 
 - 一次解决一个问题。写明影响的角色、复现步骤、修改前后结果、运行过的命令与剩余限制。

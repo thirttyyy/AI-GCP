@@ -2,7 +2,7 @@
 
 # AI-GCP · 临床试验 AI 工作台
 
-[English](README.en.md) · [图文演示](docs/demo.md) · [架构与规则](docs/architecture.md) · [部署指南](deploy/DEPLOY.md) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
+[![CI](https://github.com/thirttyyy/AI-GCP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thirttyyy/AI-GCP/actions/workflows/ci.yml)　[English](README.en.md) · [图文演示](docs/demo.md) · [架构与规则](docs/architecture.md) · [部署指南](deploy/DEPLOY.md) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
 
 **访视按时完成，为什么心电图仍然超窗？** 在示例研究里，S007 于 12 月 21 日按计划到访。方案允许前后各 2 天，心电图却在 25 日才完成。只检查访视日期，就会漏掉这条偏差。
 

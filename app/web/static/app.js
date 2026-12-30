@@ -16,7 +16,9 @@ import { acceptDialog, closeQueryDialog, proposalAct, rejectDialog, vProposal, v
 import { saeFields, startSaeDraft, susarText } from './js/safety.js';
 import { confirmSchedule, extractSchedule, renderSched } from './js/schedule.js';
 import { vSettings } from './js/settings.js';
-import { highlightInDoc, openDoc, renderSup, startupDialog, startupPost } from './js/startup.js';
+import {
+  highlightInDoc, loadSupplement, openDoc, renderSup, startupDialog, startupPost, submitSupplements,
+} from './js/startup.js';
 import { vStudies, vStudy } from './js/studies.js';
 import { VISIT_FILTER, openVisit, startQc } from './js/visits.js';
 
@@ -53,15 +55,18 @@ document.addEventListener('input', e => {
 
 document.addEventListener('dragover', e => { if (e.target.closest('.drop')) { e.preventDefault(); e.target.closest('.drop').classList.add('over'); } });
 document.addEventListener('dragleave', e => { const d = e.target.closest('.drop'); if (d) d.classList.remove('over'); });
+$dlg.addEventListener('cancel', e => {
+  if ($dlg.querySelector('#suplist') && S.sup.saving) e.preventDefault();
+});
 document.addEventListener('drop', e => {
   const d = e.target.closest('.drop'); if (!d) return;
   e.preventDefault(); d.classList.remove('over');
   if (d.querySelector('#files')) addUploads(e.dataTransfer.files, S.apply.files, renderFiles);
-  else if (d.querySelector('#supfiles')) addUploads(e.dataTransfer.files, S.sup.files, renderSup);
+  else if (d.querySelector('#supfiles') && !S.sup.saving) addUploads(e.dataTransfer.files, S.sup.files, renderSup);
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'files') { addUploads(e.target.files, S.apply.files, renderFiles); e.target.value = ''; return; }
-  if (e.target.id === 'supfiles') { addUploads(e.target.files, S.sup.files, renderSup); e.target.value = ''; return; }
+  if (e.target.id === 'supfiles' && !S.sup.saving) { addUploads(e.target.files, S.sup.files, renderSup); e.target.value = ''; return; }
   if (e.target.dataset.team) {
     if (e.target.checked) S.apply.team[e.target.dataset.team] = e.target.dataset.role; else delete S.apply.team[e.target.dataset.team];
     renderFiles(); return;
@@ -165,15 +170,17 @@ document.addEventListener('click', async e => {
   if (t.dataset.sact) { startupDialog(t.dataset.sact); return; }
   if (t.dataset.doc) { openDoc(t.dataset.doc, t.dataset.hl); return; }
   if (t.dataset.case) { loadCase(t.dataset.case, t); return; }
-  if (t.dataset.frm) { S.apply.files.splice(Number(t.dataset.frm), 1); renderFiles(); return; }
-  if (t.dataset.casefile) {
-    t.disabled = true;
-    try {
-      const up = await api('/api/cases/' + encodeURIComponent(S.flow.case) + '/files/' + encodeURIComponent(t.dataset.casefile) + '?study=' + encodeURIComponent(S.study.code), {method: 'POST'});
-      S.sup.files.push(up); renderSup();
-    } catch (err) { t.disabled = false; toast('载入失败：' + err.message); }
+  if (t.dataset.frm != null) {
+    if (t.closest('#suplist')) {
+      S.sup.files.splice(Number(t.dataset.frm), 1);
+      renderSup();
+    } else {
+      S.apply.files.splice(Number(t.dataset.frm), 1);
+      renderFiles();
+    }
     return;
   }
+  if (t.dataset.casefile) { loadSupplement(t); return; }
   if (t.dataset.hlq) { highlightInDoc(t.dataset.hlq); return; }
   if (t.dataset.dlg === 'meta') {
     const meta = {};
@@ -193,18 +200,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.dataset.dlg === 'material') {
-    const ready = S.sup.files.filter(u => !u.error && !u.pending);
-    if (!ready.length) { toast(S.sup.files.some(u => u.pending) ? '文件还在上传，请稍候' : '请先选择补正文件'); return; }
-    t.disabled = true;
-    const note = document.getElementById('snote').value, done = [];
-    for (const u of ready) {
-      try {
-        const r = await api('/api/studies/' + encodeURIComponent(S.study.code) + '/materials', {method: 'POST',
-          body: {upload_id: u.id, kind: u.kind, version: u.version || '', meta: u.meta || {}, note}});
-        done.push(...r.changes);
-      } catch (err) { toast('「' + u.name + '」提交失败：' + err.message); t.disabled = false; break; }
-    }
-    if (done.length) { closeDialog(); toast('已补正：' + done.join('；')); S.me = await api('/api/me'); renderHeader(); render(true); }
+    submitSupplements().catch(err => toast('刷新进度失败，请重新打开研究：' + err.message));
     return;
   }
   if (t.dataset.dlg === 'params') {

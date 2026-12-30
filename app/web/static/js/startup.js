@@ -140,14 +140,14 @@ function startupDialog(key) {
   const f = S.flow;
   if (key === 'prereview.run') { runPrereview(); return; }
   if (key === 'materials.add') {
-    S.sup = {files: []};
+    S.sup = {files: [], study: S.study.code, saved: new Set(), saving: false};
     openDialog('<h2 id="dlg-title">补正材料</h2><p class="muted">上传补正文件，AI 会提取文字和关键要素。新版方案或知情同意书会替代旧版；提交后门禁按规则重新计算，知情同意书更新后建议重新预审。</p>' +
       '<label class="drop small"><input type="file" id="supfiles" multiple accept=".pdf,.docx,.txt,.md"><b>选择文件</b>或拖到这里</label>' +
-      '<ul class="flist" id="suplist"></ul>' +
+      '<ul class="flist" id="suplist"></ul><p class="err" role="alert" id="superror" hidden></p>' +
       (f.supplements.length ? '<div class="casefiles"><span class="label-h">示例案例里准备好的补正文件</span>' + f.supplements.map(x =>
         '<button type="button" class="btn btn-sm" data-casefile="' + esc(x.key) + '">' + esc(x.file) + '<span class="muted">（' + esc(x.fixes) + '）</span></button>').join('') + '</div>' : '') +
       '<label class="label-h" for="snote" style="display:block;margin-top:12px">说明（可选）</label><input type="text" id="snote" maxlength="200">' +
-      '<div class="dlg-f"><button type="button" class="btn" data-dlg="cancel">取消</button><button type="button" class="btn btn-primary" data-dlg="material">提交补正</button></div>');
+      '<div class="dlg-f"><button type="button" class="btn" data-dlg="cancel">取消</button><button type="button" class="btn btn-primary" data-dlg="material" disabled>提交补正</button></div>');
     return;
   }
   if (key === 'params.update') {
@@ -219,10 +219,77 @@ function highlightInDoc(q) {
 
 function renderSup() {
   const box = document.getElementById('suplist');
-  if (box) box.innerHTML = S.sup.files.map((u, i) => fileRow(u, i, {team: S.flow.team_names})).join('');
+  if (!box || !$dlg.open) return;
+  const {files, saving} = S.sup;
+  const pending = files.some(u => u.pending);
+  const submit = $dlg.querySelector('[data-dlg="material"]');
+  submit.disabled = saving || pending || !files.length || files.some(u => u.error);
+  submit.textContent = saving ? '正在提交…' : pending ? '材料载入中…' : '提交补正';
+  $dlg.querySelectorAll('[data-casefile]').forEach(btn => {
+    btn.disabled = saving || S.sup.saved.has(btn.dataset.casefile) || files.some(u => u.caseKey === btn.dataset.casefile);
+  });
+  $dlg.querySelector('#supfiles').disabled = saving;
+  $dlg.querySelector('#snote').disabled = saving;
+  $dlg.querySelector('[data-dlg="cancel"]').disabled = saving;
+  box.inert = saving;
+  box.innerHTML = files.map((u, i) => fileRow(u, i, {team: S.flow.team_names, removable: true})).join('');
+}
+
+async function loadSupplement(btn) {
+  const form = S.sup, caseKey = btn.dataset.casefile;
+  if (form.saving || form.saved.has(caseKey) || form.files.some(u => u.caseKey === caseKey)) return;
+  // Reserve a row before awaiting the response, so a slow file cannot be omitted from a batch.
+  const row = {caseKey, name: btn.firstChild.textContent, pending: true};
+  form.files.push(row);
+  renderSup();
+  try {
+    const url = '/api/cases/' + encodeURIComponent(S.flow.case) + '/files/' + encodeURIComponent(caseKey);
+    const up = await api(url + '?study=' + encodeURIComponent(form.study), {method: 'POST'});
+    Object.assign(row, up, {pending: false});
+  } catch (err) {
+    row.pending = false;
+    row.error = '载入失败：' + err.message + '。移除此项后可以重试。';
+  }
+  if (form === S.sup) renderSup();
+}
+
+async function submitSupplements() {
+  const form = S.sup;
+  if (form.saving || !form.files.length || form.files.some(u => u.pending || u.error)) return;
+  const note = document.getElementById('snote').value;
+  const error = document.getElementById('superror');
+  error.hidden = true;
+  const total = form.files.length;
+  form.saving = true;
+  renderSup();
+  try {
+    while (form.files.length) {
+      const u = form.files[0];
+      await api('/api/studies/' + encodeURIComponent(form.study) + '/materials', {method: 'POST',
+        body: {upload_id: u.id, kind: u.kind, version: u.version || '', meta: u.meta || {}, note}});
+      if (u.caseKey) form.saved.add(u.caseKey);
+      form.files.shift();  // A retry only sends files the server has not yet accepted.
+    }
+  } catch (err) {
+    form.saving = false;
+    if (form === S.sup && $dlg.open) {
+      renderSup();
+      error.textContent = '本次已提交 ' + (total - form.files.length) + ' 份。「' + form.files[0].name +
+        '」提交失败：' + err.message + '。请检查列表中的剩余材料后重试。';
+      error.hidden = false;
+    }
+    return;
+  }
+  form.saving = false;
+  if (form !== S.sup || S.study?.code !== form.study) return;
+  if (document.getElementById('suplist')) closeDialog();
+  toast('已提交 ' + total + ' 份补正材料');
+  S.me = await api('/api/me');
+  renderHeader();
+  render(true);
 }
 
 export {
-  highlightInDoc, openDoc, prereviewCard, quoteBlock, renderSup, startupCards,
-  startupDialog, startupPost,
+  highlightInDoc, loadSupplement, openDoc, prereviewCard, quoteBlock, renderSup, startupCards,
+  startupDialog, startupPost, submitSupplements,
 };
