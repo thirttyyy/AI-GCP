@@ -76,8 +76,4 @@ python -m uvicorn app.web.main:app --host 127.0.0.1 --port 8000 --no-access-log
 
 我们希望把临床团队遇到的细节变成**可以复现、可以测试的工程问题**。例如，给心电图补一组窗口边界测试，或让键盘用户能更快地从发现跳到原始记录。
 
-- **熟悉临床研究**　用几条虚构记录说明哪里会误报、漏报，以及谁应当复核。[提交场景建议](https://github.com/thirttyyy/AI-GCP/issues/new?template=feature.yml)
-- **写 Python 或前端**　从 [贡献指南](CONTRIBUTING.md) 选一个小任务，沿着 [代码地图](docs/architecture.md) 找到规则、接口、页面和测试。
-- **发现问题**　附上角色、演示编号、复现步骤和预期结果。[报告缺陷](https://github.com/thirttyyy/AI-GCP/issues/new?template=bug_report.yml) · [私下报告安全问题](SECURITY.md)
-
-项目采用 [MIT 许可证](LICENSE)。模型调用、文本处理等部分模块改编自 allMessAI，相关来源说明保留在源码中。
+项目采用 [MIT 许可证](LICENSE)。
