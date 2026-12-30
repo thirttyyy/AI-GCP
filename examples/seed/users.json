@@ -1,0 +1,10 @@
+[
+  {"id": "u-wang-crc", "short": "王CRC", "name": "王敏", "role": "CRC", "title": "临床研究协调员", "department": "肿瘤内科 GCP 专业组"},
+  {"id": "u-li-pi", "short": "李PI", "name": "李卫东", "role": "PI", "title": "主任医师 · 主要研究者", "department": "肿瘤内科"},
+  {"id": "u-chen-subi", "short": "陈Sub-I", "name": "陈静", "role": "SUBI", "title": "主治医师 · 研究者", "department": "肿瘤内科"},
+  {"id": "u-zhao-dm", "short": "赵DM", "name": "赵磊", "role": "DM", "title": "数据管理员", "department": "申办方数据管理"},
+  {"id": "u-zhou-cra", "short": "周CRA", "name": "周颖", "role": "CRA", "title": "监查员", "department": "申办方 CRO"},
+  {"id": "u-wu-pharm", "short": "吴药管", "name": "吴芳", "role": "PHARM", "title": "药物管理员", "department": "GCP 药房"},
+  {"id": "u-zhang-office", "short": "张机构办", "name": "张婷", "role": "OFFICE", "title": "机构办秘书 · 质控员", "department": "药物临床试验机构办公室"},
+  {"id": "u-sun-ec", "short": "孙伦理秘书", "name": "孙浩", "role": "EC_SEC", "title": "伦理委员会秘书", "department": "医学伦理委员会办公室"}
+]

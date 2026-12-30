@@ -1,0 +1,103 @@
+[
+  {
+    "code": "GCP-2026-001",
+    "title": "AB-101 联合化疗一线治疗 HER2 阴性晚期胃癌的多中心 II 期临床研究",
+    "short_title": "AB-101 晚期胃癌 II 期",
+    "phase": "II 期",
+    "indication": "晚期胃癌",
+    "sponsor": "示例生物医药有限公司",
+    "department": "肿瘤内科",
+    "stage": "实施中",
+    "pi_name": "李卫东",
+    "target_enrollment": 24,
+    "protocol_version": "v2.1",
+    "protocol": {
+      "schedule": [
+        {"seq": 1, "name": "访视 1", "label": "C1D1 首次给药", "day": 1, "before": 0, "after": 0},
+        {"seq": 2, "name": "访视 2", "label": "C1D8", "day": 8, "before": 1, "after": 1},
+        {"seq": 3, "name": "访视 3", "label": "C1D15", "day": 15, "before": 2, "after": 2},
+        {"seq": 4, "name": "访视 4", "label": "C2D1", "day": 28, "before": 3, "after": 3},
+        {"seq": 5, "name": "访视 5", "label": "C3D1", "day": 56, "before": 3, "after": 3},
+        {"seq": 6, "name": "访视 6", "label": "C4D1 · 首次疗效评估", "day": 84, "before": 7, "after": 7},
+        {"seq": 7, "name": "访视 7", "label": "C6D1 · 疗效评估", "day": 126, "before": 7, "after": 7}
+      ],
+      "clauses": [
+        {"id": "6.3", "page": 23, "title": "访视日程", "text": "各访视应在方案规定的时间窗内完成；访视 3（D15）时间窗为 ±2 天，心电图检查须在访视当日完成。"},
+        {"id": "8.3", "page": 41, "title": "肝功能异常的处理", "text": "ALT 或 AST >2×ULN 时，研究者须在 48 小时内评估并在 eCRF 中记录其临床意义。"},
+        {"id": "9.1", "page": 52, "title": "不良事件记录", "text": "自签署知情同意书起发生的所有不良事件均须记录于 AE 页，包括受试者自述的症状。"},
+        {"id": "9.4", "page": 55, "title": "严重不良事件报告", "text": "研究者获知 SAE 后应在 24 小时内向申办者、伦理委员会报告，并按要求随访。"}
+      ]
+    },
+    "gates": [
+      {"key": "protocol", "label": "方案", "status": "ok", "note": "v2.1 生效", "date": "2026-10-08", "source": "eTMF"},
+      {"key": "sci", "label": "科学性审查", "status": "ok", "note": "通过", "date": "2026-04-10", "source": "CTMS"},
+      {"key": "ethics", "label": "伦理批件", "status": "ok", "note": "有效至", "date": "2027-03-15", "source": "伦理系统"},
+      {"key": "icf", "label": "知情同意书", "status": "warn", "note": "v2.1 生效，3 名受试者待再次知情", "date": "2026-10-08", "source": "eTMF"},
+      {"key": "hgr", "label": "人类遗传资源备案", "status": "ok", "note": "备案已完成", "date": "2026-05-20", "source": "CTMS"},
+      {"key": "sap", "label": "统计分析计划", "status": "pending", "note": "v1.0 待统计师确认", "date": null, "source": "eTMF"}
+    ],
+    "sop_versions": {"sae-reporting": "v1.2", "visit-window": "v1.0"},
+    "members": [
+      {"user": "u-li-pi", "role": "PI"},
+      {"user": "u-chen-subi", "role": "SUBI"},
+      {"user": "u-wang-crc", "role": "CRC"},
+      {"user": "u-zhao-dm", "role": "DM"},
+      {"user": "u-zhou-cra", "role": "CRA"},
+      {"user": "u-wu-pharm", "role": "PHARM"}
+    ]
+  },
+  {
+    "code": "GCP-2026-002",
+    "title": "EF-305 胶囊对比含铂化疗治疗 EGFR 突变晚期非小细胞肺癌的多中心 III 期临床研究",
+    "short_title": "EF-305 晚期 NSCLC III 期",
+    "phase": "III 期",
+    "indication": "晚期非小细胞肺癌",
+    "sponsor": "示例创新药业股份有限公司",
+    "sponsor_protocol_no": "EF305-NSCLC-301",
+    "study_type": "药物",
+    "hgr_required": true,
+    "department": "肿瘤内科",
+    "stage": "立项中",
+    "pi_name": "李卫东",
+    "target_enrollment": 30,
+    "protocol_version": "v1.1",
+    "protocol": {"schedule": [], "clauses": []},
+    "accepted_on": "2026-09-12",
+    "startup_target_weeks": 20,
+    "_startup": "门禁与三线进度由 app/workflow/startup.py 根据文件与推进记录计算，不再写死",
+    "application": {"applied_on": "2026-09-08", "applied_by": "王CRC", "hgr_reason": "国际多中心研究，涉及人类遗传资源国际合作"},
+    "startup_log": {
+      "accepted": {"on": "2026-09-12", "by": "张机构办", "note": "形式审查通过，同意受理；请补充研究者资质与人遗备案材料。"},
+      "ethics": {"submitted_on": "2026-10-16", "submitted_by": "王CRC"}
+    },
+    "sop_versions": {"startup-checklist": "v1.0"},
+    "members": [
+      {"user": "u-li-pi", "role": "PI"},
+      {"user": "u-chen-subi", "role": "SUBI"},
+      {"user": "u-wang-crc", "role": "CRC"}
+    ]
+  },
+  {
+    "code": "GCP-2025-017",
+    "title": "HX-07 注射液治疗原发性高胆固醇血症的随机、双盲、安慰剂对照 II 期临床研究",
+    "short_title": "HX-07 高胆固醇血症 II 期",
+    "phase": "II 期",
+    "indication": "原发性高胆固醇血症",
+    "sponsor": "示例心血管药业有限公司",
+    "department": "心血管内科",
+    "stage": "结题中",
+    "pi_name": "何建国",
+    "target_enrollment": 40,
+    "enrolled_override": 40,
+    "protocol_version": "v3.0",
+    "protocol": {"schedule": [], "clauses": []},
+    "gates": [
+      {"key": "dblock", "label": "数据库锁定", "status": "ok", "note": "已锁定", "date": "2026-09-30", "source": "EDC"},
+      {"key": "drug", "label": "药物回收与销毁", "status": "ok", "note": "已完成", "date": "2026-10-12", "source": "GCP 药房"},
+      {"key": "report", "label": "总结报告", "status": "pending", "note": "申办方起草中", "date": null, "source": "eTMF"},
+      {"key": "archive", "label": "资料归档", "status": "pending", "note": "待机构办核对清单", "date": null, "source": "eTMF"}
+    ],
+    "sop_versions": {"closeout-checklist": "v1.0"},
+    "members": []
+  }
+]

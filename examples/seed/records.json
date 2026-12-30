@@ -1,0 +1,510 @@
+{
+  "_comment": "模拟院内源记录。labs 的 id 即 L#、notes 的 id 即 N#，与设计稿中的引用编号一致。visit 为访视序号。 exposures 为研究用药记录（EDC 药物暴露页），id 即 R#EX-<id>。",
+  "labs": [
+    {
+      "id": 1987,
+      "study": "GCP-2026-001",
+      "subject": "S005",
+      "visit": 2,
+      "item": "血红蛋白",
+      "value": 118,
+      "unit": "g/L",
+      "ref_low": 130,
+      "ref_high": 175,
+      "collected_on": "2026-07-27"
+    },
+    {
+      "id": 2029,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "visit": 2,
+      "item": "ALT",
+      "value": 38,
+      "unit": "U/L",
+      "ref_low": 0,
+      "ref_high": 40,
+      "collected_on": "2026-10-17"
+    },
+    {
+      "id": 2031,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "visit": 3,
+      "item": "ALT",
+      "value": 92,
+      "unit": "U/L",
+      "ref_low": 0,
+      "ref_high": 40,
+      "collected_on": "2026-10-24"
+    },
+    {
+      "id": 2032,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "visit": 3,
+      "item": "AST",
+      "value": 45,
+      "unit": "U/L",
+      "ref_low": 0,
+      "ref_high": 40,
+      "collected_on": "2026-10-24"
+    },
+    {
+      "id": 2033,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "visit": 3,
+      "item": "中性粒细胞计数",
+      "value": 2.1,
+      "unit": "×10⁹/L",
+      "ref_low": 2.0,
+      "ref_high": 7.5,
+      "collected_on": "2026-10-24"
+    },
+    {
+      "id": 2040,
+      "study": "GCP-2026-001",
+      "subject": "S012",
+      "visit": 2,
+      "item": "ALT",
+      "value": 25,
+      "unit": "U/L",
+      "ref_low": 0,
+      "ref_high": 40,
+      "collected_on": "2026-10-26"
+    },
+    {
+      "id": 2046,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "item": "白细胞计数",
+      "value": 13.6,
+      "unit": "×10⁹/L",
+      "ref_low": 3.5,
+      "ref_high": 9.5,
+      "collected_on": "2026-11-01"
+    },
+    {
+      "id": 2047,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "item": "C 反应蛋白",
+      "value": 86,
+      "unit": "mg/L",
+      "ref_low": 0,
+      "ref_high": 10,
+      "collected_on": "2026-11-01"
+    }
+  ],
+  "notes": [
+    {
+      "id": 5490,
+      "study": "GCP-2026-001",
+      "subject": "S005",
+      "written_on": "2026-07-27",
+      "kind": "病程记录",
+      "author": "陈静",
+      "text": "受试者诉近一周食欲差，进食量较前减少约一半。今日测体重 71 kg（上次访视 77 kg），予营养科会诊。"
+    },
+    {
+      "id": 5503,
+      "study": "GCP-2026-001",
+      "subject": "S009",
+      "written_on": "2026-09-07",
+      "kind": "入院记录",
+      "author": "陈静",
+      "text": "既往冠心病史 5 年，长期口服阿司匹林肠溶片 100 mg 每日一次，起始时间患者记不清，约为 2021 年。"
+    },
+    {
+      "id": 5512,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "written_on": "2026-10-25",
+      "kind": "病程记录",
+      "author": "陈静",
+      "text": "患者诉昨夜头痛，程度轻，未服药，今晨缓解。生命体征平稳，神志清，饮食睡眠可。"
+    },
+    {
+      "id": 5530,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "written_on": "2026-11-01",
+      "kind": "入院记录",
+      "author": "呼吸科值班医师",
+      "text": "患者因发热 2 天、咳嗽咳痰于 2026-11-01 入院，胸部 CT 示右下肺炎，予抗感染治疗。患者为 AB-101 临床试验受试者，已通知研究团队。"
+    }
+  ],
+  "adverse_events": [
+    {
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "code": "SAE-001",
+      "term": "肺炎",
+      "onset_on": "2026-10-30",
+      "serious": true,
+      "serious_criteria": "导致住院",
+      "outcome": "未恢复（住院治疗中）",
+      "status": "待上报",
+      "aware_at": "2026-11-01T20:00:00+08:00",
+      "report_due_at": "2026-11-02T20:00:00+08:00"
+    },
+    {
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "code": "AE-002",
+      "term": "中性粒细胞计数降低",
+      "onset_on": "2026-10-17",
+      "serious": false,
+      "severity": "1 级",
+      "causality": "可能有关",
+      "expectedness": "预期",
+      "outcome": "恢复中",
+      "status": "记录中"
+    },
+    {
+      "study": "GCP-2026-001",
+      "subject": "S005",
+      "code": "AE-004",
+      "term": "食欲下降",
+      "onset_on": "2026-07-25",
+      "serious": false,
+      "severity": "1 级",
+      "causality": "可能有关",
+      "expectedness": "预期",
+      "outcome": "已恢复",
+      "status": "已关闭"
+    },
+    {
+      "study": "GCP-2026-001",
+      "subject": "S010",
+      "code": "AE-007",
+      "term": "乏力",
+      "onset_on": "2026-10-03",
+      "serious": false,
+      "severity": "1 级",
+      "causality": "可能有关",
+      "expectedness": "预期",
+      "outcome": "恢复中",
+      "status": "记录中"
+    }
+  ],
+  "queries": [
+    {
+      "study": "GCP-2026-001",
+      "subject": "S005",
+      "visit": 2,
+      "code": "Q-2026-118",
+      "status": "待回复",
+      "opened_on": "2026-10-20",
+      "due_on": "2026-10-30",
+      "opened_by": "赵DM",
+      "text": "访视 2 体重 71 kg 与访视 1（77 kg）相差 6 kg，请核实并说明原因。"
+    },
+    {
+      "study": "GCP-2026-001",
+      "subject": "S009",
+      "visit": 1,
+      "code": "Q-2026-121",
+      "status": "待回复",
+      "opened_on": "2026-10-30",
+      "due_on": "2026-11-06",
+      "opened_by": "周CRA",
+      "text": "合并用药“阿司匹林肠溶片”缺少起始日期，请补充或说明。"
+    },
+    {
+      "study": "GCP-2026-001",
+      "subject": "S003",
+      "visit": 2,
+      "code": "Q-2026-097",
+      "status": "已关闭",
+      "opened_on": "2026-10-15",
+      "due_on": "2026-10-22",
+      "opened_by": "周CRA",
+      "text": "访视 2 生命体征页血压未记录。",
+      "answer": "已补录，源文件为护理记录单。",
+      "answered_by": "王CRC",
+      "answered_on": "2026-10-17",
+      "closed_by": "周CRA",
+      "closed_on": "2026-10-18"
+    },
+    {
+      "study": "GCP-2026-001",
+      "subject": "S010",
+      "visit": 2,
+      "code": "Q-2026-105",
+      "status": "已回复",
+      "opened_on": "2026-10-21",
+      "due_on": "2026-10-28",
+      "opened_by": "赵DM",
+      "text": "AE-007 乏力的结束日期待补充。",
+      "answer": "该 AE 尚未结束，持续随访中。",
+      "answered_by": "王CRC",
+      "answered_on": "2026-10-23"
+    }
+  ],
+  "documents": [
+    {
+      "study": "GCP-2026-001",
+      "kind": "方案",
+      "title": "临床试验方案",
+      "version": "v2.1",
+      "status": "生效",
+      "effective_on": "2026-10-08"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "方案",
+      "title": "临床试验方案",
+      "version": "v2.0",
+      "status": "已替代",
+      "effective_on": "2026-06-01"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "知情同意书",
+      "title": "知情同意书",
+      "version": "v2.1",
+      "status": "生效",
+      "effective_on": "2026-10-08"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "知情同意书",
+      "title": "知情同意书",
+      "version": "v2.0",
+      "status": "已替代",
+      "effective_on": "2026-06-01"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "研究者手册",
+      "title": "AB-101 研究者手册",
+      "version": "v5.0",
+      "status": "生效",
+      "effective_on": "2026-03-01"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "伦理批件",
+      "title": "伦理审查批件（方案修正 v2.1）",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-10-05",
+      "source": "伦理系统"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "授权分工表",
+      "title": "研究者授权分工表",
+      "version": "v3",
+      "status": "生效",
+      "effective_on": "2026-10-10"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "统计分析计划",
+      "title": "统计分析计划",
+      "version": "v1.0",
+      "status": "草稿",
+      "effective_on": null
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "人遗备案",
+      "title": "人类遗传资源国际合作临床试验备案回执",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-05-20",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2026-001",
+      "kind": "合同",
+      "title": "临床试验合同",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-05-08",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "方案",
+      "title": "临床试验方案",
+      "version": "v1.1",
+      "status": "待审",
+      "effective_on": "2026-10-16",
+      "source": "CTMS",
+      "meta": {
+        "target": 30
+      }
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "知情同意书",
+      "title": "知情同意书",
+      "version": "v1.0",
+      "status": "待审",
+      "effective_on": "2026-10-16",
+      "source": "CTMS",
+      "note": "文中引用方案 v1.0",
+      "meta": {
+        "refers_protocol": "v1.0"
+      }
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "研究者手册",
+      "title": "EF-305 研究者手册",
+      "version": "v4.0",
+      "status": "生效",
+      "effective_on": "2026-03-01",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "临床试验批准文件",
+      "title": "药物临床试验批准通知书",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-06-20",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "保险证明",
+      "title": "临床试验责任保险凭证",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-09-01",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "病例报告表样稿",
+      "title": "病例报告表（样稿）",
+      "version": "v1.0",
+      "status": "待审",
+      "effective_on": "2026-09-01",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "研究者资质",
+      "title": "主要研究者简历（李卫东）",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-09-10",
+      "source": "CTMS",
+      "meta": {
+        "person": "李卫东",
+        "cert": "简历"
+      }
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "研究者资质",
+      "title": "GCP 培训证书（李卫东）",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2025-11-20",
+      "source": "CTMS",
+      "meta": {
+        "person": "李卫东",
+        "cert": "GCP"
+      }
+    },
+    {
+      "study": "GCP-2026-002",
+      "kind": "合同",
+      "title": "临床试验合同（草案）",
+      "version": "",
+      "status": "草稿",
+      "effective_on": "2026-10-28",
+      "source": "CTMS"
+    },
+    {
+      "study": "GCP-2025-017",
+      "kind": "数据库锁定",
+      "title": "数据库锁定确认函",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-09-30",
+      "source": "EDC"
+    },
+    {
+      "study": "GCP-2025-017",
+      "kind": "药物管理",
+      "title": "试验用药品回收与销毁记录",
+      "version": "",
+      "status": "生效",
+      "effective_on": "2026-10-12",
+      "source": "GCP 药房"
+    },
+    {
+      "study": "GCP-2025-017",
+      "kind": "总结报告",
+      "title": "临床试验总结报告",
+      "version": "",
+      "status": "草稿",
+      "effective_on": null
+    }
+  ],
+  "exposures": [
+    {
+      "id": 301,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "drug": "AB-101 注射液",
+      "dose": "10",
+      "unit": "mg/kg",
+      "route": "静脉输注",
+      "given_on": "2026-10-10",
+      "cycle": "C1D1"
+    },
+    {
+      "id": 302,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "drug": "奥沙利铂",
+      "dose": "130",
+      "unit": "mg/m²",
+      "route": "静脉输注",
+      "given_on": "2026-10-10",
+      "cycle": "C1D1"
+    },
+    {
+      "id": 303,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "drug": "卡培他滨片",
+      "dose": "1000",
+      "unit": "mg/m² 每日两次",
+      "route": "口服",
+      "given_on": "2026-10-10",
+      "end_on": "2026-10-23",
+      "cycle": "C1 D1–D14"
+    },
+    {
+      "id": 304,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "drug": "AB-101 注射液",
+      "dose": "10",
+      "unit": "mg/kg",
+      "route": "静脉输注",
+      "given_on": "2026-10-17",
+      "cycle": "C1D8"
+    },
+    {
+      "id": 305,
+      "study": "GCP-2026-001",
+      "subject": "S007",
+      "drug": "AB-101 注射液",
+      "dose": "10",
+      "unit": "mg/kg",
+      "route": "静脉输注",
+      "given_on": "2026-10-24",
+      "cycle": "C1D15"
+    }
+  ]
+}

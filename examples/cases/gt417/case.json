@@ -1,0 +1,42 @@
+{
+  "key": "gt417",
+  "title": "GT-417 晚期肝癌 II 期",
+  "summary": "一套完整的立项申请材料（Word 与 PDF，均为虚构）。材料里留有实际工作中常见的问题：申请表例数与方案不一致、知情同意书引用旧版方案且补偿与受益表述不当、研究者手册超过一年、Sub-I 缺少 GCP 证书、涉及人遗但未提交备案材料。可以用来体验 AI 预审、补正与复审的完整过程。",
+  "application": {
+    "title": "GT-417 注射液联合 PD-1 抑制剂二线治疗晚期肝细胞癌的多中心、开放标签 II 期临床研究",
+    "short_title": "GT-417 晚期肝癌 II 期",
+    "sponsor": "示例肿瘤药业有限公司",
+    "sponsor_protocol_no": "GT417-HCC-201",
+    "phase": "II 期",
+    "study_type": "药物",
+    "indication": "晚期肝细胞癌",
+    "department": "肿瘤内科",
+    "pi_name": "李卫东",
+    "target": 20,
+    "protocol_version": "v1.0",
+    "hgr_required": true,
+    "hgr_reason": "申办方与境外合作方联合开展，涉及人类遗传资源国际合作",
+    "startup_target_weeks": 16,
+    "team": [
+      {"user": "u-li-pi", "role": "PI"},
+      {"user": "u-chen-subi", "role": "SUBI"},
+      {"user": "u-wang-crc", "role": "CRC"}
+    ]
+  },
+  "files": [
+    {"key": "protocol", "file": "GT417-HCC-201 临床试验方案 v1.0.docx", "kind": "方案"},
+    {"key": "icf", "file": "知情同意书 v1.0.docx", "kind": "知情同意书"},
+    {"key": "ib", "file": "GT-417 研究者手册 v3.0（摘要）.pdf", "kind": "研究者手册"},
+    {"key": "approval", "file": "药物临床试验批准通知书.pdf", "kind": "临床试验批准文件"},
+    {"key": "insurance", "file": "临床试验责任保险凭证.pdf", "kind": "保险证明"},
+    {"key": "crf", "file": "病例报告表（样稿）v1.0.docx", "kind": "病例报告表样稿"},
+    {"key": "pi-cv", "file": "主要研究者简历（李卫东）.pdf", "kind": "研究者资质"},
+    {"key": "pi-gcp", "file": "GCP 培训证书（李卫东）.pdf", "kind": "研究者资质"},
+    {"key": "contract", "file": "临床试验合同（草案）.docx", "kind": "合同", "status": "草稿"}
+  ],
+  "supplements": [
+    {"key": "subi-gcp", "file": "GCP 培训证书（陈静）.pdf", "kind": "研究者资质", "fixes": "研究者资质"},
+    {"key": "icf-v1.1", "file": "知情同意书 v1.1.docx", "kind": "知情同意书", "fixes": "知情同意书"},
+    {"key": "hgr", "file": "人类遗传资源国际合作备案材料.pdf", "kind": "人遗材料", "fixes": "人类遗传资源备案"}
+  ]
+}

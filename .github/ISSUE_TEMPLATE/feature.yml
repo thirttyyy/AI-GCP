@@ -1,0 +1,25 @@
+name: 建议改进 / Feature
+description: 提议一个场景、一条规则或一项工程改进
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: 请只用虚构示例。不要粘贴真实病历、工作文件、凭据或单位信息。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 谁在什么环节遇到了什么困难？ / Use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望如何解决？ / Proposal
+      description: 请说明输入、输出、需要谁确认，以及哪种情况应当保持静默。
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: 如何验证？ / Acceptance criteria
+      description: 如涉及质控，可提供一条应触发和一条不应触发的虚构记录。

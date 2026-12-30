@@ -1,0 +1,35 @@
+name: 报告问题 / Bug
+description: 用虚构数据复现错误或误报
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请优先使用内置案例。请勿上传患者信息、原始病历、医院名称、真实项目文件、内网地址、密钥或完整日志。
+        如涉及安全问题，请按 SECURITY.md 中的私下报告流程处理。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 说明角色、研究、访视或规则编号，尽可能从全新的演示数据开始。
+      placeholder: 选择王CRC → 打开研究 001 → S007 第 3 次访视 → 规则质控
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 运行环境 / Environment
+      placeholder: commit、Python 或 Compose 版本、浏览器、是否启用模型
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 数据检查 / Data check
+      options:
+        - label: 我只使用了虚构数据，已检查文字和附件不含隐私或密钥。
+          required: true

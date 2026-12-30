@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{ site }}</title>
+<link rel="stylesheet" href="/static/app.css?v={{ v }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#todo">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></span>
+      {{ site }}
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#todo" data-v="todo">我的待办</a>
+      <a href="#studies" data-v="studies">研究</a>
+      <a href="#proposals" data-v="proposals">提案中心</a>
+      <a href="#audit" data-v="audit">质控与稽查</a>
+      <a href="#settings" data-v="settings">设置</a>
+      <a href="#guide" data-v="guide">使用指南</a>
+    </nav>
+    <div class="ctrl">
+      <label for="study-sel">研究</label>
+      <select id="study-sel"><option value="">全部研究</option></select>
+      <label for="who">身份</label>
+      <select id="who" aria-describedby="demo-note"></select>
+      <span class="mode" id="mode" hidden></span>
+    </div>
+  </div>
+</header>
+<p class="demo-note" id="demo-note"><span class="wrap"><b id="model-state">本机演示</b> · 请仅使用虚构数据。切换身份会写入稽查轨迹。<a href="#guide">查看体验路线</a></span></p>
+<main class="wrap" id="view"><p class="muted">加载中…</p></main>
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-title"></dialog>
+<aside id="jobpanel" class="jobpanel" aria-live="polite" hidden></aside>
+<footer class="foot">
+  <div class="wrap">
+    <span>演示环境 · 签名和写入只在本地模拟</span>
+    <span>每条提案记录规则版本、模型版本与数据来源</span>
+    <span>示例研究、人员与材料均为虚构</span>
+  </div>
+</footer>
+<script type="module" src="/static/app.js?v={{ v }}"></script>
+</body>
+</html>

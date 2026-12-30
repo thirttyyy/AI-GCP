@@ -1,0 +1,8 @@
+# 备选：用服务器上已经安装的 nginx 转发，不启动 nginx 容器。
+# 用法（只启动 app，并把它绑定到本机回环地址的 8000 端口，外网访问不到）：
+#   docker compose -f docker-compose.yml -f deploy/compose.host-nginx.yml up -d --build app
+# 然后把 deploy/nginx/host-site.conf 放进 /etc/nginx/conf.d/ 并 reload nginx。
+services:
+  app:
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"

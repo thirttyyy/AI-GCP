@@ -1,0 +1,25 @@
+{
+  "_comment": "访视按研究方案的 schedule 由 D1 自动生成：窗口已过的记为已完成（实际日期 = 计划日期），窗口内的记为窗口期内，之后的记为未到期，脱落之后的记为不适用。visits 里按访视序号覆盖。",
+  "GCP-2026-001": [
+    {"code": "S001", "status": "治疗中", "sex": "男", "age": 58, "consent_version": "v2.1", "consented_on": "2026-06-08", "enrolled_on": "2026-06-12", "day1": "2026-06-15"},
+    {"code": "S002", "status": "治疗中", "sex": "女", "age": 63, "consent_version": "v2.0", "consented_on": "2026-06-22", "enrolled_on": "2026-06-26", "day1": "2026-06-29"},
+    {"code": "S003", "status": "治疗中", "sex": "男", "age": 49, "consent_version": "v2.1", "consented_on": "2026-09-26", "enrolled_on": "2026-10-02", "day1": "2026-10-05"},
+    {"code": "S004", "status": "已脱落", "sex": "男", "age": 71, "consent_version": "v2.0", "consented_on": "2026-06-29", "enrolled_on": "2026-07-03", "day1": "2026-07-06", "withdrawn_on": "2026-08-20"},
+    {"code": "S005", "status": "治疗中", "sex": "男", "age": 55, "consent_version": "v2.0", "consented_on": "2026-07-13", "enrolled_on": "2026-07-17", "day1": "2026-07-20",
+     "visits": {"1": {"ecrf": {"生命体征": {"体重": 77, "单位": "kg", "收缩压": 128, "舒张压": 80}}},
+                "2": {"ecrf": {"生命体征": {"体重": 71, "单位": "kg", "收缩压": 122, "舒张压": 76}}}}},
+    {"code": "S006", "status": "治疗中", "sex": "女", "age": 60, "consent_version": "v2.1", "consented_on": "2026-07-27", "enrolled_on": "2026-07-31", "day1": "2026-08-03"},
+    {"code": "S007", "status": "治疗中", "sex": "男", "age": 62, "consent_version": "v2.1", "consented_on": "2026-10-01", "enrolled_on": "2026-10-08", "day1": "2026-10-10",
+     "visits": {"3": {"actual_on": "2026-10-24", "ecrf": {"ECG": {"done_on": "2026-10-28", "result": "窦性心律，未见明显异常"}, "实验室": {"ALT": {"value": 92, "unit": "U/L", "clinical_significance": null}, "AST": {"value": 45, "unit": "U/L", "clinical_significance": null}}}}}},
+    {"code": "S008", "status": "治疗中", "sex": "女", "age": 52, "consent_version": "v2.1", "consented_on": "2026-08-17", "enrolled_on": "2026-08-21", "day1": "2026-08-24"},
+    {"code": "S009", "status": "治疗中", "sex": "男", "age": 67, "consent_version": "v2.1", "consented_on": "2026-08-31", "enrolled_on": "2026-09-04", "day1": "2026-09-07",
+     "visits": {"1": {"ecrf": {"合并用药": [{"药名": "阿司匹林肠溶片", "剂量": "100 mg", "频次": "每日一次", "起始日期": null, "适应症": "冠心病"}]}},
+                "4": {"actual_on": "2026-10-08", "status": "超窗"}}},
+    {"code": "S010", "status": "治疗中", "sex": "女", "age": 45, "consent_version": "v2.1", "consented_on": "2026-09-14", "enrolled_on": "2026-09-18", "day1": "2026-09-21"},
+    {"code": "S011", "status": "治疗中", "sex": "男", "age": 59, "consent_version": "v2.0", "consented_on": "2026-09-21", "enrolled_on": "2026-09-25", "day1": "2026-09-28"},
+    {"code": "S012", "status": "治疗中", "sex": "女", "age": 54, "consent_version": "v2.1", "consented_on": "2026-10-12", "enrolled_on": "2026-10-16", "day1": "2026-10-19",
+     "visits": {"3": {"booked": true}}},
+    {"code": "S013", "status": "筛选中", "sex": "男", "age": 66, "consent_version": "v2.1", "consented_on": "2026-10-28"},
+    {"code": "S014", "status": "筛选失败", "sex": "女", "age": 74, "consent_version": "v2.0", "consented_on": "2026-09-30"}
+  ]
+}
